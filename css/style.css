@@ -1,0 +1,424 @@
+/* 1. 물감통 만들기 (낮 모드 기본 색상 & 크기) */
+:root {
+  --bg-color: #ffffff;
+  --bg-sub: #f4f6f8;
+  --text-color: #222222;
+  --text-sub: #555555;
+  --primary-color: #2563eb; /* 포인트 파란색 */
+  --primary-hover: #1d4ed8;
+  --card-bg: #ffffff;
+  --border-color: #e5e7eb;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --font-main: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  --spacing: 1rem;
+}
+
+/* 밤 모드(다크 모드) 물감통 */
+[data-theme="dark"] {
+  --bg-color: #121212;
+  --bg-sub: #1e1e1e;
+  --text-color: #f3f4f6;
+  --text-sub: #a1a1aa;
+  --primary-color: #60a5fa;
+  --primary-hover: #3b82f6;
+  --card-bg: #1e1e1e;
+  --border-color: #333333;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* 기본 여백 초기화 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth; /* 부드러운 스크롤 */
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.6;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+/* 2. 머리(Header) - Flexbox로 한 줄 정렬 */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 64px;
+  padding: 0 1.5rem;
+  display: flex;
+  justify-content: space-between; /* 로고 왼쪽, 메뉴/버튼 오른쪽 */
+  align-items: center;
+  background-color: transparent;
+  z-index: 1000;
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+/* 스크롤을 60px 이상 내렸을 때 변하는 스타일 */
+.header.scrolled {
+  background-color: var(--bg-color);
+  box-shadow: var(--shadow);
+}
+
+.logo {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--primary-color);
+}
+
+/* 모바일 기본: 메뉴는 숨겨두고 햄버거 버튼만 보임 */
+.nav {
+  display: none;
+  position: absolute;
+  top: 64px;
+  left: 0;
+  width: 100%;
+  background-color: var(--bg-color);
+  border-bottom: 1px solid var(--border-color);
+  padding: 1rem 0;
+}
+
+/* 햄버거 버튼을 눌러서 'active'가 붙으면 메뉴가 나타남 */
+.nav.active {
+  display: block;
+}
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nav-list a {
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.nav-list a:hover {
+  color: var(--primary-color);
+}
+
+.header-buttons {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.header-buttons button {
+  background: none;
+  border: none;
+  font-size: 1.3rem;
+  cursor: pointer;
+  color: var(--text-color);
+}
+
+/* 3. 공통 구역(Section) & 스크롤 애니메이션 준비 */
+.section {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 5rem 1.5rem;
+  opacity: 0; /* 처음엔 투명하게 숨겨둠 */
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+/* 화면에 보이면 스르륵 나타남 (3단계 JS에서 제어) */
+.section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.section h2 {
+  font-size: 1.8rem;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+/* 4. 첫 화면 (Hero) */
+.hero {
+  min-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding-top: 6rem;
+}
+
+.hero h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.hero h1 span {
+  color: var(--primary-color);
+}
+
+.hero p {
+  color: var(--text-sub);
+  margin-bottom: 2rem;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* 버튼 공통 스타일 + 마우스 올렸을 때 효과(hover) */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--primary-color);
+  color: #ffffff;
+  border: 2px solid var(--primary-color);
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.btn:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--primary-color);
+}
+
+.btn-outline:hover {
+  background-color: var(--primary-color);
+  color: #ffffff;
+}
+
+/* 5. 자기소개 (About) */
+.about-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  text-align: center;
+}
+
+.profile-img {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%; /* 동그랗게 자르기 */
+  object-fit: cover;
+  border: 4px solid var(--primary-color);
+  box-shadow: var(--shadow);
+}
+
+/* 6. 기술 스택 (Skills) */
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem;
+}
+
+.skills-list li {
+  background-color: var(--bg-sub);
+  padding: 0.6rem 1.2rem;
+  border-radius: 20px;
+  font-weight: 600;
+  border: 1px solid var(--border-color);
+}
+
+/* 7. 프로젝트 카드 (Projects) - Grid 바둑판 정렬 */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.project-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+}
+
+.project-card h3 {
+  margin-bottom: 0.5rem;
+  color: var(--primary-color);
+}
+
+.project-card p {
+  color: var(--text-sub);
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+
+.project-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  color: var(--text-sub);
+}
+
+/* 로딩, 에러, 빈 상태 메시지 */
+.status-box {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 2rem;
+  color: var(--text-sub);
+}
+
+/* 8. 연락하기 폼 (Contact) */
+.contact-form {
+  max-width: 550px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-group label {
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea {
+  padding: 0.8rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background-color: var(--bg-sub);
+  color: var(--text-color);
+  font-family: inherit;
+}
+
+.error-msg {
+  color: #ef4444;
+  font-size: 0.85rem;
+  min-height: 1.2em;
+}
+
+.success-msg {
+  color: #10b981;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* 9. 맨 위로 버튼 (Scroll Top) */
+.scroll-top {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--primary-color);
+  color: #ffffff;
+  font-size: 1.2rem;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s, transform 0.2s;
+}
+
+.scroll-top.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* 10. 바닥글 (Footer) */
+.footer {
+  text-align: center;
+  padding: 2rem 1rem;
+  border-top: 1px solid var(--border-color);
+  color: var(--text-sub);
+  font-size: 0.9rem;
+}
+
+.social-links {
+  margin-top: 0.5rem;
+}
+
+.social-links a {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+/* =========================================
+   11. 반응형 디자인 (태블릿 & 데스크톱)
+   ========================================= */
+
+/* 태블릿 이상 (768px ~) */
+@media (min-width: 768px) {
+  .hamburger {
+    display: none; /* 햄버거 버튼 숨기기 */
+  }
+
+  .nav {
+    display: block; /* 메뉴 항상 보이기 */
+    position: static;
+    width: auto;
+    background: none;
+    border: none;
+    padding: 0;
+  }
+
+  .nav-list {
+    flex-direction: row; /* 메뉴 가로로 세우기 */
+    gap: 2rem;
+  }
+
+  .about-content {
+    flex-direction: row; /* 사진 왼쪽, 글자 오른쪽 */
+    text-align: left;
+  }
+
+  .hero h1 {
+    font-size: 2.8rem;
+  }
+}
+
+/* 데스크톱 이상 (1024px ~) */
+@media (min-width: 1024px) {
+  .header {
+    padding: 0 4rem;
+  }
+
+  .hero h1 {
+    font-size: 3.2rem;
+  }
+}

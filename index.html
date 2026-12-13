@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>하태웅의 포트폴리오</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <!-- 1. 머리(Header) -->
+  <header class="header">
+    <a href="#hero" class="logo">Taewoong</a>
+    
+    <nav class="nav" id="nav-menu">
+      <ul class="nav-list">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-buttons">
+      <button id="theme-toggle" aria-label="다크 모드 전환">🌙</button>
+      <button id="menu-toggle" class="hamburger" aria-label="메뉴 열기">☰</button>
+    </div>
+  </header>
+
+  <!-- 2. 본문(Main) -->
+  <main>
+    <!-- 첫 화면 (Hero) -->
+    <section id="hero" class="section hero">
+      <h1>안녕하세요! <br>끈기 있게 성장하는 <span>하태웅</span>입니다.</h1>
+      <p>회계와 IT 기술을 연결해 실용적인 문제를 해결하는 데 관심이 많습니다.</p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn">프로젝트 보기</a>
+        <a href="#contact" class="btn btn-outline">연락하기</a>
+      </div>
+    </section>
+
+    <!-- 자기소개 (About) -->
+    <section id="about" class="section">
+      <h2>About Me</h2>
+      <div class="about-content">
+        <img src="images/profile.png" alt="하태웅의 프로필 사진" class="profile-img">
+        <p>
+          안녕하세요, 한남대학교 회계학과에 재학 중인 하태웅입니다.
+          재무와 회계 지식을 바탕으로 파이썬, 핀테크, 웹 개발 등 다양한 IT 기술을 배우고 있습니다.
+          어떤 문제가 생겨도 차분하고 끈기 있게 끝까지 해결하는 것이 저의 장점입니다.
+        </p>
+      </div>
+    </section>
+
+    <!-- 할 줄 아는 기술 (Skills) -->
+    <section id="skills" class="section">
+      <h2>Skills</h2>
+      <ul class="skills-list">
+        <li>HTML5 / CSS3</li>
+        <li>JavaScript (ES6+)</li>
+        <li>Python</li>
+        <li>Git & GitHub</li>
+        <li>회계 / 재무 분석</li>
+      </ul>
+    </section>
+
+    <!-- 내 작품들 (Projects - 나중에 GitHub API로 자동 연결) -->
+    <section id="projects" class="section">
+      <h2>Projects</h2>
+      <div id="projects-container" class="projects-grid">
+        <!-- JS가 GitHub 저장소를 자동으로 불러와서 채워줄 자리 -->
+      </div>
+    </section>
+
+    <!-- 연락하기 (Contact) -->
+    <section id="contact" class="section">
+      <h2>Contact</h2>
+      <form id="contact-form" class="contact-form" novalidate>
+        <div class="form-group">
+          <label for="name">이름</label>
+          <input type="text" id="name" placeholder="이름을 입력하세요">
+          <small class="error-msg" id="name-error"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="email">이메일</label>
+          <input type="email" id="email" placeholder="example@email.com">
+          <small class="error-msg" id="email-error"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="message">메시지</label>
+          <textarea id="message" rows="4" placeholder="하고 싶은 말을 적어주세요"></textarea>
+          <small class="error-msg" id="message-error"></small>
+        </div>
+
+        <button type="submit" class="btn">보내기</button>
+        <p id="form-success" class="success-msg"></p>
+      </form>
+    </section>
+  </main>
+
+  <!-- 맨 위로 올라가는 버튼 -->
+  <button id="scroll-top-btn" class="scroll-top" aria-label="맨 위로 이동">⬆</button>
+
+  <!-- 3. 바닥글(Footer) -->
+  <footer class="footer">
+    <p>&copy; 2026 하태웅. All rights reserved.</p>
+    <div class="social-links">
+      <a href="https://github.com/woong21689-boop" target="_blank">GitHub</a>
+    </div>
+  </footer>
+
+</body>
+</html>
